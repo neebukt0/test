@@ -235,6 +235,27 @@
         document.getElementById('signup').scrollIntoView({ behavior: 'smooth' });
       });
     });
+
+    function trackEvent(name) {
+      if (typeof ym === 'function') ym(114856439, 'reachGoal', name); // Метрика
+      console.log('Событие:', name);
+    }
+
+    document.getElementById('trial-btn').addEventListener('click', () => {
+      trackEvent('first_ab');
+    });
+     document.getElementByClass('tariff-btn').addEventListener('click', () => {
+      trackEvent('tariff-btn');
+    });
+     document.getElementById('whatsapp-btn').addEventListener('click', () => {
+      trackEvent('whatsapp-btn');
+    });
+    document.getElementById('call-btn').addEventListener('click', () => {
+      trackEvent('call-btn');
+    });
+     document.getElementById('signup-form').addEventListener('submit', () => {
+      trackEvent('btn-main');
+    });
   </script>
 </body>
 </html>
