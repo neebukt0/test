@@ -1,41 +1,212 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<title>ВкусноРядом — доставка еды</title>
-<!-- Задание 7: здесь будет тег GA4 -->
-<!-- Задание 8: здесь будет код счётчика Метрики -->
-<style>
-body { font-family: sans-serif; max-width: 640px; margin: 40px auto; }
-.dish { display: flex; justify-content: space-between; padding: 12px 0;
-border-bottom: 1px solid #ddd; }
-#checkout, #success { display: none; margin-top: 24px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMate — планировщик учёбы</title>
+
+  <!-- АНАЛИТИКА 1: сюда вставить код счётчика Яндекс Метрики -->
+
+  <!-- АНАЛИТИКА 2: сюда вставить тег Google Analytics 4 (gtag.js) -->
+
+  <style>
+    /* ===== Общие стили ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1f2433;
+      background: #f6f7fb;
+      line-height: 1.5;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 72px 0; }
+    h2 { font-size: 30px; margin-bottom: 12px; }
+    .section-sub { color: #5b6275; margin-bottom: 36px; }
+
+    /* ===== Кнопки ===== */
+    .btn {
+      display: inline-block;
+      padding: 14px 26px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(76, 81, 255, 0.25); }
+    .btn-primary { background: #4c51ff; color: #fff; }
+    .btn-telegram { background: #229ed9; color: #fff; }
+
+    /* ===== Шапка ===== */
+    .header { background: #fff; border-bottom: 1px solid #e6e8f0; }
+    .header .container { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { font-size: 22px; font-weight: 700; color: #4c51ff; }
+    .nav a { margin-left: 24px; color: #1f2433; text-decoration: none; }
+    .nav a:hover { color: #4c51ff; }
+
+    /* ===== Первый экран ===== */
+    .hero { background: linear-gradient(135deg, #eef0ff 0%, #f6f7fb 100%); }
+    .hero .container { display: flex; align-items: center; gap: 48px; }
+    .hero-text { flex: 1; }
+    .hero h1 { font-size: 44px; line-height: 1.15; margin-bottom: 16px; }
+    .hero p { font-size: 18px; color: #5b6275; margin-bottom: 28px; }
+    .hero-note { margin-top: 12px; font-size: 14px; color: #8a90a2; }
+
+    /* макет телефона из CSS */
+    .phone {
+      width: 260px; height: 480px; flex-shrink: 0;
+      background: #1f2433; border-radius: 36px; padding: 14px;
+      box-shadow: 0 20px 40px rgba(31, 36, 51, 0.2);
+    }
+    .phone-screen { background: #fff; height: 100%; border-radius: 24px; padding: 20px 16px; }
+    .phone-title { font-weight: 700; margin-bottom: 14px; }
+    .task {
+      display: flex; justify-content: space-between;
+      padding: 10px 12px; margin-bottom: 10px;
+      border-radius: 10px; background: #f6f7fb; font-size: 14px;
+    }
+    .task span:last-child { color: #8a90a2; }
+    .task.urgent { background: #ffecec; }
+    .task.urgent span:last-child { color: #e5484d; font-weight: 600; }
+
+    /* ===== Возможности ===== */
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: #fff; border-radius: 16px; padding: 24px; border: 1px solid #e6e8f0; }
+    .card-icon { font-size: 30px; margin-bottom: 12px; }
+    .card h3 { margin-bottom: 8px; }
+    .card p { color: #5b6275; }
+
+    /* ===== Блок с ботом ===== */
+    .bot { background: #fff; }
+    .bot .container { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+
+    /* ===== Форма ===== */
+    .signup { text-align: center; }
+    .signup-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .signup-form input {
+      width: 320px; padding: 14px 16px;
+      border: 1px solid #d3d6e2; border-radius: 12px; font-size: 16px;
+    }
+    .signup-form input:focus { outline: 2px solid #4c51ff; border-color: transparent; }
+    .thanks { display: none; font-size: 20px; font-weight: 600; color: #1a9e5a; }
+
+    /* ===== Подвал ===== */
+    .footer { padding: 24px 0; text-align: center; color: #8a90a2; font-size: 14px; }
+
+    /* ===== Мобильная версия ===== */
+    @media (max-width: 760px) {
+      .hero .container, .bot .container { flex-direction: column; text-align: center; }
+      .hero h1 { font-size: 32px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
+  </style>
 </head>
 <body>
-<h1>ВкусноРядом</h1>
-<h2>Меню ресторана «Восток»</h2>
-<div class="dish" data-name="Плов" data-price="2500">Плов — 2500 ₸ <button
-class="add">В корзину</button></div>
-<div class="dish" data-name="Лагман" data-price="2200">Лагман — 2200 ₸
-<button class="add">В корзину</button></div>
-<div class="dish" data-name="Самса" data-price="600">Самса — 600 ₸ <button
-class="add">В корзину</button></div>
-<p>В корзине: <span id="count">0</span> шт. на <span id="total">0</span>
-₸</p>
-<button id="toCheckout">Оформить заказ</button>
-<div id="checkout">
-<label>Способ оплаты:
-<select id="payment">
-<option value="kaspi">Kaspi</option>
-<option value="card">Банковская карта</option>
-<option value="cash">Наличные курьеру</option>
-</select>
-</label>
-<button id="pay">Оплатить</button>
-</div>
-<p id="success">Заказ оформлен! Номер заказа: <span id="orderId"></span>
-</p>
-<script src="app.js"></script>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">StudyMate</div>
+      <nav class="nav">
+        <a href="#features">Возможности</a>
+        <a href="#bot">Бот</a>
+        <a href="#signup">Доступ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Первый экран -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-text">
+        <h1>Все дедлайны колледжа — в одном приложении</h1>
+        <p>StudyMate собирает домашние задания, напоминает о сроках и показывает, что сделать сегодня.</p>
+        <!-- СОБЫТИЕ 1: try_click -->
+        <a href="#signup" class="btn btn-primary" id="try-btn">Попробовать бесплатно</a>
+        <div class="hero-note">Бесплатно для студентов</div>
+      </div>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-title">Сегодня</div>
+          <div class="task urgent"><span>ДЗ по JS</span><span>до 18:00</span></div>
+          <div class="task"><span>Реферат по БД</span><span>пт</span></div>
+          <div class="task"><span>Практика по Python</span><span>пн</span></div>
+          <div class="task"><span>Тест по английскому</span><span>вт</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Возможности -->
+  <section id="features">
+    <div class="container">
+      <h2>Что умеет StudyMate</h2>
+      <p class="section-sub">Три вещи, ради которых студенты ставят приложение</p>
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon">📅</div>
+          <h3>Все сроки в календаре</h3>
+          <p>Добавьте задание за пару секунд — приложение само разложит его по дням.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔔</div>
+          <h3>Напоминания</h3>
+          <p>Уведомление за день и за час до сдачи. Больше никаких «я забыл».</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✅</div>
+          <h3>Прогресс по предметам</h3>
+          <p>Видно, по каким предметам есть долги, а где всё сдано.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Бот в Telegram -->
+  <section class="bot" id="bot">
+    <div class="container">
+      <div>
+        <h2>Не хотите ставить приложение?</h2>
+        <p class="section-sub">Бот StudyMate в Telegram присылает те же напоминания прямо в мессенджер.</p>
+      </div>
+      <!-- СОБЫТИЕ 2: telegram_click -->
+      <a href="https://t.me/" target="_blank" class="btn btn-telegram" id="tg-btn">Открыть в Telegram</a>
+    </div>
+  </section>
+
+  <!-- Форма -->
+  <section class="signup" id="signup">
+    <div class="container">
+      <h2>Получите ранний доступ</h2>
+      <p class="section-sub">Оставьте email — пришлём ссылку, как только приложение выйдет</p>
+      <!-- СОБЫТИЕ 3: email_submit -->
+      <form class="signup-form" id="email-form">
+        <input type="email" id="email-input" placeholder="you@example.com" required>
+        <button type="submit" class="btn btn-primary">Получить доступ</button>
+      </form>
+      <p class="thanks" id="thanks">Спасибо! Мы напишем вам на почту.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">StudyMate · учебный проект</div>
+  </footer>
+
+  <script>
+    // Отправка формы: страница не перезагружается, вместо формы появляется «Спасибо»
+    const form = document.getElementById('email-form');
+    const thanks = document.getElementById('thanks');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      form.style.display = 'none';
+      thanks.style.display = 'block';
+    });
+
+    // АНАЛИТИКА 3: ниже — функция trackEvent и обработчики трёх событий
+  </script>
 </body>
 </html>
