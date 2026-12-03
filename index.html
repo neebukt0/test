@@ -218,7 +218,10 @@
       thanks.style.display = 'block';
     });
 
-    // АНАЛИТИКА 3: ниже — функция trackEvent и обработчики трёх событий
+    function trackEvent(name) {
+      if (typeof ym === 'function') ym(114854104, 'reachGoal', name); // Метрика
+      console.log('Событие:', name);
+    }
   </script>
 </body>
 </html>
